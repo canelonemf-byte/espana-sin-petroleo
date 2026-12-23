@@ -1,2 +1,12 @@
 __pycache__/
+*.py[cod]
 .pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Copias de seguridad locales (se conservan las 2 más recientes; nunca se commitean)
+*.bak
+*.bak_*
+*.bak.*
+*~

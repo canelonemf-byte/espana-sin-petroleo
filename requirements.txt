@@ -1,3 +1,10 @@
+# Dependencias de espana-sin-petroleo (app Streamlit, módulo eurostat_es y tests)
+# Autoría: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA. MIT.
+streamlit>=1.30.0
+pandas>=2.0.0
+plotly>=5.18.0
+folium>=0.15.0
+streamlit-folium>=0.18.0
 numpy
 pyyaml
 pytest
