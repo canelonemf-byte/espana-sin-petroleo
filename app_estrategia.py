@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-  
+﻿# -*- coding: utf-8 -*-  
 import streamlit as st  
 import pandas as pd  
 import plotly.express as px  
@@ -57,12 +57,12 @@ if seccion == "📊 Dashboard y Análisis":
         df_inv = df_filtrado[df_filtrado["Inversión (M€)"] > 0].sort_values("Inversión (M€)")  
         if not df_inv.empty:  
             fig1 = px.bar(df_inv, x="Inversión (M€)", y="Proyecto", orientation="h", color="Tipo", color_discrete_map=colores, text="Inversión (M€)")  
-            st.plotly_chart(fig1, use_container_width=True)  
+            st.plotly_chart(fig1, width="stretch")  
     with col_g2:  
         df_prod = df_filtrado[df_filtrado["Producción (t/año)"] > 0].groupby("Tipo")["Producción (t/año)"].sum().reset_index()  
         if not df_prod.empty:  
             fig2 = px.pie(df_prod, values="Producción (t/año)", names="Tipo", color="Tipo", color_discrete_map=colores, hole=0.4)  
-            st.plotly_chart(fig2, use_container_width=True)
+            st.plotly_chart(fig2, width="stretch")
 
 elif seccion == "🗺️ Mapa Interactivo":  
     st.title("Mapa de Proyectos")  
@@ -73,7 +73,7 @@ elif seccion == "🗺️ Mapa Interactivo":
 
 elif seccion == "📑 Documentación Técnica":  
     st.title("Documentación y Entregables")  
-    st.dataframe(df_archivos, use_container_width=True, hide_index=True)  
+    st.dataframe(df_archivos, width="stretch", hide_index=True)  
     st.code("xelatex 03_propuesta.tex", language="bash")
 
 elif seccion == "✉️ Carta MITECO":  
