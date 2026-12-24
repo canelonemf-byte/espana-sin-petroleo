@@ -40,7 +40,7 @@ df_archivos = cargar_metadatos_archivos()
 
 colores = {"Biocombustible": "#2E8B57", "H₂ verde": "#1F77B4", "Amoníaco NH₃": "#8E44AD", "e-Fuels": "#E67E22", "e-Metanol": "#C0392B", "Biogás": "#17A2B8", "Captura CO₂": "#7F8C8D"}
 
-seccion = st.sidebar.radio("Navegación:", ["📊 Dashboard y Análisis", "🗺️ Mapa Interactivo", "📑 Documentación Técnica", "✉️ Carta MITECO"]) "⚖️ Aviso Legal & PI"])
+seccion = st.sidebar.radio("Navegación:", ["📊 Dashboard y Análisis", "🗺️ Mapa Interactivo", "📑 Documentación Técnica", "✉️ Carta MITECO", "⚖️ Aviso Legal & PI"])
 
 if seccion == "📊 Dashboard y Análisis":  
     st.title("Estrategia Nacional para la Descarbonización (2026)")  
