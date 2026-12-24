@@ -40,7 +40,7 @@ df_archivos = cargar_metadatos_archivos()
 
 colores = {"Biocombustible": "#2E8B57", "H₂ verde": "#1F77B4", "Amoníaco NH₃": "#8E44AD", "e-Fuels": "#E67E22", "e-Metanol": "#C0392B", "Biogás": "#17A2B8", "Captura CO₂": "#7F8C8D"}
 
-seccion = st.sidebar.radio("Navegación:", ["📊 Dashboard y Análisis", "🗺️ Mapa Interactivo", "📑 Documentación Técnica", "✉️ Carta MITECO"])
+seccion = st.sidebar.radio("Navegación:", ["📊 Dashboard y Análisis", "🗺️ Mapa Interactivo", "📑 Documentación Técnica", "✉️ Carta MITECO"]) "⚖️ Aviso Legal & PI"])
 
 if seccion == "📊 Dashboard y Análisis":  
     st.title("Estrategia Nacional para la Descarbonización (2026)")  
@@ -76,6 +76,23 @@ elif seccion == "📑 Documentación Técnica":
     st.dataframe(df_archivos, use_container_width=True, hide_index=True)  
     st.code("xelatex 03_propuesta.tex", language="bash")
 
-elif seccion == "✉️ Carta MITECO":  
+elif seccion == "✉️ Carta MITECO":
+    elif seccion == "⚖️ Aviso Legal & PI":
+    st.header("⚖️ Aviso Legal, Neutralidad y Propiedad Intelectual")
+    st.markdown(
+        """
+        ### 1. Naturaleza del Proyecto y Neutralidad Institucional
+        * **Carácter del proyecto:** Propuesta técnica ciudadana dirigida al Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO). **No constituye una comunicación oficial, acto administrativo ni publicación gubernamental del Gobierno de España.**
+        * **Autoría:** Lázaro López Paz (El Prat de Llobregat, Barcelona).
+
+        ### 2. Uso Nominativo de Marcas y Propiedad Industrial
+        * Todas las marcas comerciales, denominaciones sociales y entidades mencionadas en la documentación o datos del proyecto (**IBM®**, **NTT DATA®**, **IDENER**, **ICIQ**, **Moeve®**, **Petronor®**, **BP®**, **Repsol®**) pertenecen a sus respectivos titulares.
+        * Se citan exclusivamente bajo **uso nominativo con fines informativos y de propuesta técnica** (art. 37 de la Ley de Marcas 17/2001 y Reglamento (UE) 2017/1001), **sin patrocinio, respaldo corporativo ni vinculación comercial o institucional**.
+
+        ### 3. Licencia de Código Abierto y Fuentes
+        * El código fuente se distribuye bajo **Licencia MIT** (`LICENSE`).
+        * La documentación técnica asociada se publica bajo licencia abierta cuando aplique, manteniendo la atribución de autoría y fuentes verificables.
+        """
+    )  
     st.title("Carta de Presentación")  
     st.markdown("Documento listo para registro oficial.")  
