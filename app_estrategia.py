@@ -76,7 +76,9 @@ elif seccion == "📑 Documentación Técnica":
     st.dataframe(df_archivos, use_container_width=True, hide_index=True)  
     st.code("xelatex 03_propuesta.tex", language="bash")
 
- 
+elif seccion == "✉️ Carta MITECO":  
+    st.title("Carta de Presentación")  
+    st.markdown("Documento listo para registro oficial.")
 elif seccion == "⚖️ Aviso Legal & PI":
     st.header("⚖️ Aviso Legal, Neutralidad y Propiedad Intelectual")
     st.markdown(
