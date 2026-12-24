@@ -8,3 +8,4 @@ streamlit-folium>=0.18.0
 numpy
 pyyaml
 pytest
+scipy  # prototipo qaoa_simulador_ano1.py (simulador clásico)

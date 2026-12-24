@@ -1,5 +1,6 @@
 """pendientes: carga datos_pendientes.yaml y valida cada dato. Si falta uno, lanza DatoPendiente con un mensaje claro."""
 import os
+
 import yaml
 
 RUTA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datos_pendientes.yaml")

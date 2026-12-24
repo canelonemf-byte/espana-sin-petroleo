@@ -6,7 +6,10 @@ Eurostat (2026) Energy imports dependency [nrg_ind_id], actualizado 16-07-2026. 
 
 Autor del código: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA. ORCID 0000-0001-8601-1963. Licencia MIT.
 """
-import json, os, urllib.request
+import json
+import os
+import urllib.request
+
 from .pendientes import cargar, dato
 
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
@@ -28,24 +31,35 @@ def descargar(ruta=CACHE):
             d = json.load(r)
         out["series"][k] = {"consulta": q, "actualizado": d.get("updated"), "valores": _parse(d)}
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
-    json.dump(out, open(ruta, "w"), indent=1)
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
     return out
 
 
 def leer(ruta=CACHE):
-    return json.load(open(ruta))
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _anio(valor):
+    """Normaliza un año (int o str) a la clave de texto usada en las series."""
+    return str(int(valor))
 
 
 def cuota_petroleo(datos, anio):
     s = datos["series"]
-    return s["petroleo_gae_ktep"]["valores"][anio] / s["total_gae_ktep"]["valores"][anio]
+    clave = _anio(anio)
+    return s["petroleo_gae_ktep"]["valores"][clave] / s["total_gae_ktep"]["valores"][clave]
 
 
 def trayectoria(datos, anio_base, anio_obj, fraccion_obj):
-    v0 = datos["series"]["petroleo_gae_ktep"]["valores"][anio_base]
+    v0 = datos["series"]["petroleo_gae_ktep"]["valores"][_anio(anio_base)]
     n = int(anio_obj) - int(anio_base)
     if n <= 0:
         raise ValueError("el año objetivo debe ser posterior al año base")
+    fraccion_obj = float(fraccion_obj)
+    if not 0.0 <= fraccion_obj <= 1.0:
+        raise ValueError("la fracción de petróleo restante debe estar entre 0 y 1")
     return {str(int(anio_base) + i): v0 * (1 - (1 - fraccion_obj) * i / n) for i in range(n + 1)}
 
 

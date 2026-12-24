@@ -31,5 +31,5 @@ jobs:
         run: python -m pytest -q
       - name: Auditor pre-commit
         run: python src/bots/repo_auditor.py
-      - name: App Streamlit (4 secciones sin excepciones)
+      - name: App Streamlit (todas las secciones sin excepciones)
         run: python tests/smoke_app_streamlit.py
